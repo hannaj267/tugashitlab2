@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Pribadi</title>
+</head>
+<body>
+  <!-- 1. Semantic Tags: Header & Navigation -->
+  <header>
+    <nav aria-label="Navigasi Utama">
+      <a href="#hero">Beranda</a> |
+      <a href="#about">Tentang Saya</a> |
+      <a href="#skills">Skill</a> |
+      <a href="#contact">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- 1. Semantic Tags: Main -->
+  <main>
+    <!-- 2. Hero Section -->
+    <section id="hero">
+      <h1>Nama Lengkap Kamu</h1>
+      <p><strong>Tagline:</strong> Anak Sistem Informasi yang sering penasaran sama hal baru</p>
+      <img src="WhatsApp Image 2026-11-21 at 21.13.06.jpeg" alt="Foto Profil Ariane Jihan Khayyirah" width="200" />
+    </section>
+
+    <hr />
+
+    <!-- 3. About Section -->
+    <section id="about">
+      <h2>Tentang Saya</h2>
+      <p>
+        Halo! Aku Jihan, anak Sistem Informasi UIN Jakarta. Motivasi aku join Hitlab Web Development adalah buat belajar bikin web dari 0.
+    </section>
+
+    <hr />
+
+    <!-- 4. Tabel Skill -->
+    <section id="skills">
+      <h2>Daftar Skill</h2>
+      <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Skill</th>
+            <th>Tingkat Kemahiran</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>HTML5</td>
+            <td>Basic</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>CSS3</td>
+            <td>Basic</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Git &amp; GitHub</td>
+            <td>Basic</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr />
+
+    <!-- 5. Form Kontak -->
+    <section id="contact">
+      <h2>Kontak Saya</h2>
+      <form action="#" method="post">
+        <div>
+          <label for="nama">Nama:</label><br />
+          <input type="text" id="nama" name="nama" placeholder="Nama kamu" required />
+        </div>
+        <br />
+
+        <div>
+          <label for="email">Email:</label><br />
+          <input type="email" id="email" name="email" placeholder="Email kamu" required />
+        </div>
+        <br />
+
+        <div>
+          <label for="pesan">Pesan:</label><br />
+          <textarea id="pesan" name="pesan" rows="4" cols="40" placeholder="Tulis pesan kamu di sini..." required></textarea>
+        </div>
+        <br />
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <hr />
+
+  <!-- 1. Semantic Tags: Footer -->
+  <footer>
+    <p>&copy; 2026 Ariane Jihan Khayyirah. Dibuat untuk tugas portofolio.</p>
+  </footer>
+</body>
+</html>

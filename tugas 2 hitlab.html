@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portofolio Pribadi - Ariane Jihan Khayyirah</title>
 
-  <!-- Google Fonts: Montserrat (sesuai petunjuk) -->
+  <!-- Google Fonts: Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
@@ -15,13 +15,18 @@
 </head>
 <body>
   <!-- 1. Semantic Tags: Header & Navigation -->
-  <header>
+  <header class="site-header">
     <nav class="navbar" aria-label="Navigasi Utama">
-      <a href="#hero">Beranda</a>
-      <a href="#about">Tentang Saya</a>
-      <a href="#skills">Skill</a>
-      <a href="#projects">Proyek</a>
-      <a href="#contact">Kontak</a>
+      <div class="nav-links">
+        <a href="#hero">Beranda</a>
+        <a href="#about">Tentang Saya</a>
+        <a href="#skills">Skill</a>
+        <a href="#projects">Proyek</a>
+        <a href="#contact">Kontak</a>
+      </div>
+      <button type="button" id="theme-toggle" class="btn-theme" aria-pressed="false">
+        Dark Mode
+      </button>
     </nav>
   </header>
 
@@ -75,7 +80,7 @@
       </table>
     </section>
 
-    <!-- 5. Section Proyek (Minimal 3 Kartu Proyek) -->
+    <!-- 5. Section Proyek -->
     <section id="projects" class="card-box">
       <h2>Proyek</h2>
       <div class="projects-grid">
@@ -102,7 +107,7 @@
     <!-- 6. Form Kontak -->
     <section id="contact" class="card-box">
       <h2>Kontak Saya</h2>
-      <form action="#" method="post" class="contact-form">
+      <form id="contact-form" action="#" method="post" class="contact-form">
         <div>
           <label for="nama">Nama:</label><br />
           <input type="text" id="nama" name="nama" placeholder="Nama kamu" required />
@@ -120,6 +125,9 @@
 
         <button type="submit" class="btn-submit">Submit</button>
       </form>
+
+      <!-- Pesan konfirmasi muncul di bawah form -->
+      <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
     </section>
   </main>
 
@@ -127,5 +135,8 @@
   <footer class="footer">
     <p>&copy; 2026 Ariane Jihan Khayyirah. Dibuat untuk tugas portofolio.</p>
   </footer>
+
+  <!-- Hubungkan JavaScript tepat sebelum penutup body -->
+  <script src="script.js"></script>
 </body>
 </html>

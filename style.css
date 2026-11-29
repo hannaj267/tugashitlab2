@@ -1,0 +1,227 @@
+/* Tema Warna: Fresh Mint & Slate */
+:root {
+  --bg-page: #f2fbf7;
+  --bg-surface: #ffffff;
+  --bg-card: #f7fcf9;
+  --bg-nav: #064e3b;
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: #ecfdf5;
+  --border-color: #d1fae5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+}
+
+/* Navigasi horizontal pakai Flexbox */
+.navbar {
+  background-color: var(--bg-nav);
+  padding: 14px 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 3px solid var(--accent);
+}
+
+.navbar a {
+  color: #ecfdf5;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar a:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.container {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.hero,
+.card-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.05);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.profile-img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+}
+
+h2 {
+  color: var(--bg-nav);
+  margin-top: 0;
+}
+
+p {
+  color: var(--text-muted);
+}
+
+/* Tabel Skill */
+.skill-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.skill-table th,
+.skill-table td {
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.skill-table th {
+  background-color: var(--accent-soft);
+  color: var(--bg-nav);
+}
+
+/* Kartu Proyek berdampingan pakai Grid + Box Model + Hover */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.project-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 18px rgba(5, 150, 105, 0.14);
+}
+
+.project-card h3 {
+  margin-top: 0;
+  font-size: 18px;
+  color: var(--bg-nav);
+}
+
+.project-card a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-card a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Form Kontak */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form label {
+  font-weight: 600;
+  color: var(--bg-nav);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  max-width: 480px;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-submit {
+  width: fit-content;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.footer {
+  text-align: center;
+  padding: 18px;
+  background-color: var(--bg-nav);
+  color: #ecfdf5;
+  font-size: 14px;
+}
+
+.footer p {
+  margin: 0;
+  color: #d1fae5;
+}
+
+/* Responsif untuk layar <= 768px (1 kolom) */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}

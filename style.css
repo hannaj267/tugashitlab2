@@ -12,8 +12,26 @@
   --border-color: #d1fae5;
 }
 
+/* Mode Gelap (Dark Mode) */
+body.dark-mode {
+  --bg-page: #0b1512;
+  --bg-surface: #13241f;
+  --bg-card: #182c26;
+  --bg-nav: #06281f;
+  --text-main: #ecfdf5;
+  --text-muted: #a7f3d0;
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-soft: #1b362e;
+  --border-color: #23473c;
+}
+
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -23,6 +41,7 @@ body {
   line-height: 1.6;
   color: var(--text-main);
   background-color: var(--bg-page);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Navigasi horizontal pakai Flexbox */
@@ -31,9 +50,17 @@ body {
   padding: 14px 20px;
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
   gap: 20px;
   border-bottom: 3px solid var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .navbar a {
@@ -50,6 +77,24 @@ body {
   color: #ffffff;
 }
 
+.btn-theme {
+  padding: 7px 14px;
+  border: 1px solid #6ee7b7;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #ecfdf5;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-theme:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
 .container {
   max-width: 960px;
   margin: 24px auto;
@@ -63,7 +108,8 @@ body {
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 20px;
-  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.05);
+  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.06);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .hero {
@@ -80,8 +126,9 @@ body {
   border: 4px solid var(--accent);
 }
 
+h1,
 h2 {
-  color: var(--bg-nav);
+  color: var(--text-main);
   margin-top: 0;
 }
 
@@ -100,11 +147,11 @@ p {
   border: 1px solid var(--border-color);
   padding: 10px 12px;
   text-align: left;
+  color: var(--text-main);
 }
 
 .skill-table th {
   background-color: var(--accent-soft);
-  color: var(--bg-nav);
 }
 
 /* Kartu Proyek berdampingan pakai Grid + Box Model + Hover */
@@ -120,19 +167,19 @@ p {
   border-radius: 10px;
   padding: 16px;
   margin: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
 }
 
 .project-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent);
-  box-shadow: 0 8px 18px rgba(5, 150, 105, 0.14);
+  box-shadow: 0 8px 18px rgba(5, 150, 105, 0.16);
 }
 
 .project-card h3 {
   margin-top: 0;
   font-size: 18px;
-  color: var(--bg-nav);
+  color: var(--text-main);
 }
 
 .project-card a {
@@ -146,7 +193,7 @@ p {
   text-decoration: underline;
 }
 
-/* Form Kontak */
+/* Form Kontak & Pesan Konfirmasi */
 .contact-form {
   display: flex;
   flex-direction: column;
@@ -155,7 +202,7 @@ p {
 
 .contact-form label {
   font-weight: 600;
-  color: var(--bg-nav);
+  color: var(--text-main);
 }
 
 .contact-form input,
@@ -164,10 +211,10 @@ p {
   max-width: 480px;
   padding: 10px;
   margin-top: 6px;
-  border: 1px solid #a7f3d0;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-family: "Montserrat", sans-serif;
-  background-color: var(--bg-surface);
+  background-color: var(--bg-card);
   color: var(--text-main);
 }
 
@@ -195,6 +242,13 @@ p {
   transform: translateY(-2px);
 }
 
+.form-feedback {
+  margin-top: 14px;
+  margin-bottom: 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .footer {
   text-align: center;
   padding: 18px;
@@ -210,7 +264,8 @@ p {
 
 /* Responsif untuk layar <= 768px (1 kolom) */
 @media (max-width: 768px) {
-  .navbar {
+  .navbar,
+  .nav-links {
     flex-direction: column;
     align-items: center;
     gap: 8px;
